@@ -20,6 +20,7 @@ jobs:
   gitleaks:
     name: secrets (gitleaks)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -47,14 +48,15 @@ jobs:
   claude-md-size:
     name: CLAUDE.md size cap
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      # Target is 3 KB; CI fails above 6 KB so the file cannot quietly grow back.
-      - name: CLAUDE.md is at most 6144 bytes
+      # Target and cap: 4 KB (4096 bytes) so the file cannot quietly grow back.
+      - name: CLAUDE.md is at most 4096 bytes
         run: |
-          echo "CLAUDE.md: $(wc -c < CLAUDE.md) bytes (cap 6144)"
-          test "$(wc -c < CLAUDE.md)" -le 6144
+          echo "CLAUDE.md: $(wc -c < CLAUDE.md) bytes (cap 4096)"
+          test "$(wc -c < CLAUDE.md)" -le 4096

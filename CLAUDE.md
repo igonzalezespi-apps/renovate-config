@@ -12,6 +12,17 @@ maintainer's other repos neutrally. After cloning, `git config core.hooksPath .g
 run gitleaks and the private-reference checker, and fail closed in the owner's clones if the
 checker is missing. Code, comments and this file stay English.
 
+## Hard rules
+
+| Rule | Enforced by |
+|---|---|
+| No push to `main`, no `v*` tag, no release: work goes through a PR | ruleset `ramas-largas` + machine guard |
+| Merge only with the head's checks green (`--match-head-commit`) | machine guard |
+| No secret in any file or commit | gitleaks (pre-commit and CI) |
+| No private project named anywhere in this repo | private-reference checker (git hooks) |
+| `CLAUDE.md` stays under 4 KB | CI (`CLAUDE.md size cap`) |
+| PR titles are Conventional Commits (they become the commit) | CI (`pr-title`) |
+
 ## Validate
 
 `npm ci`, then `npx --no-install renovate-config-validator --strict <file>` for each preset (what
