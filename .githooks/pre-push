@@ -17,6 +17,16 @@
 # Enable per clone: git config core.hooksPath .githooks
 set -eu
 
+# Barrier outside the machine guard: develop, main and v* tags are never pushed from a local
+# clone. Changes land by PR; release tags are created on GitHub by the release automation.
+while read -r _local _sha ref _rsha; do
+  case "$ref" in
+    refs/heads/develop|refs/heads/main|refs/tags/v*)
+      echo "pre-push: refusing to push ${ref#refs/*/} from a local clone; open a PR." >&2
+      exit 1 ;;
+  esac
+done
+
 . "$(dirname -- "$0")/private-refs-checker.sh"
 [ -n "$PRIVATE_REFS_CHECKER" ] || exit 0
 GUARD="$PRIVATE_REFS_CHECKER"
