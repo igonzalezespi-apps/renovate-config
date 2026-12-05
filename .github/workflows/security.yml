@@ -21,7 +21,7 @@ concurrency:
 jobs:
   audit:
     name: npm audit
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER_TARGET || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -40,7 +40,7 @@ jobs:
 
   gitleaks:
     name: secrets (gitleaks)
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER_TARGET || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       - name: Checkout

@@ -23,7 +23,7 @@ concurrency:
 jobs:
   validate:
     name: Validate Renovate preset
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER_TARGET || 'ubuntu-latest' }}
     timeout-minutes: 15
     steps:
       - name: Checkout
