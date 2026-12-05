@@ -17,7 +17,7 @@ concurrency:
 jobs:
   pr-title:
     name: PR title is a Conventional Commit
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER_TARGET || 'ubuntu-latest' }}
     timeout-minutes: 5
     steps:
       - name: Check the title
